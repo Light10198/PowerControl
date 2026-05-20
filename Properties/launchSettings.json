@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PowerControl (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "PowerControl (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

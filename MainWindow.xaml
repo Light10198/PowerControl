@@ -1,0 +1,146 @@
+<Window
+    x:Class="PowerControl.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:PowerControl"
+    xmlns:tb="using:H.NotifyIcon"
+    mc:Ignorable="d">
+
+    <Grid Background="Transparent">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <tb:TaskbarIcon x:Name="TrayIcon" 
+                        IconSource="/Assets/tray.ico" 
+                        ToolTipText="PowerControl"
+                        DoubleClickCommand="{x:Bind ShowWindowCommand}">
+
+            <tb:TaskbarIcon.ContextFlyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Text="Best Power Efficiency" Command="{x:Bind EfficiencyCommand}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE738;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutItem Text="Balanced" Command="{x:Bind BalancedCommand}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE8D5;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutItem Text="Best Performance" Command="{x:Bind PerformanceCommand}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE9A1;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutSeparator />
+
+                    <MenuFlyoutSubItem x:Name="TrayLegacyPlansMenu" Text="Legacy Power Plans">
+                        <MenuFlyoutSubItem.Icon>
+                            <FontIcon Glyph="&#xE7E8;"/>
+                        </MenuFlyoutSubItem.Icon>
+                    </MenuFlyoutSubItem>
+
+                    <MenuFlyoutSeparator />
+
+                    <ToggleMenuFlyoutItem x:Name="StartupToggle" Text="Run on Startup" Click="StartupToggle_Click" />
+
+                    <MenuFlyoutSeparator />
+
+                    <MenuFlyoutItem Text="Open Settings" Command="{x:Bind OpenSettingsCommand}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE713;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutItem Text="Exit App" Command="{x:Bind ExitCommand}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE711;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                </MenuFlyout>
+            </tb:TaskbarIcon.ContextFlyout>
+        </tb:TaskbarIcon>
+
+        <Grid x:Name="AppTitleBar" Height="32" Grid.Row="0" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="140"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                <Image Source="/Assets/tray.ico" Width="16" Height="16" Margin="0,0,12,0"/>
+                <TextBlock Text="PowerControl" FontSize="12" Opacity="0.8" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <ToggleButton Grid.Column="2" 
+                          x:Name="AlwaysOnTopButton"
+                          Width="36" 
+                          Height="32"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          CornerRadius="4"
+                          ToolTipService.ToolTip="Always on Top"
+                          Click="AlwaysOnTopButton_Click">
+                <FontIcon Glyph="&#xE718;" FontSize="14"/>
+            </ToggleButton>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto">
+            <Grid Padding="32,8,32,32">
+                <StackPanel Spacing="20" MaxWidth="600" HorizontalAlignment="Left">
+
+                    <TextBlock Text="System > Power &amp; battery" Style="{StaticResource TitleTextBlockStyle}" FontWeight="SemiBold"/>
+
+                    <StackPanel Spacing="8" Margin="0,16,0,0">
+                        <TextBlock Text="Power Mode" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                        <Grid ColumnDefinitions="*,*">
+                            <ComboBox x:Name="AcModeComboBox" Header="When Plugged in:" SelectionChanged="AcModeComboBox_SelectionChanged" HorizontalAlignment="Stretch" Margin="0,0,8,0">
+                                <x:String>Best Power Efficiency</x:String>
+                                <x:String>Balanced</x:String>
+                                <x:String>Best Performance</x:String>
+                            </ComboBox>
+                            <ComboBox x:Name="DcModeComboBox" Header="When on Battery:" SelectionChanged="DcModeComboBox_SelectionChanged" HorizontalAlignment="Stretch" Grid.Column="1" Margin="8,0,0,0">
+                                <x:String>Best Power Efficiency</x:String>
+                                <x:String>Balanced</x:String>
+                                <x:String>Best Performance</x:String>
+                            </ComboBox>
+                        </Grid>
+                    </StackPanel>
+
+                    <MenuFlyoutSeparator Margin="0,12,0,12"/>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Active Power Plan (Legacy)" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                        <ListView x:Name="PowerPlanList" 
+                                  SelectionChanged="PowerPlanList_SelectionChanged"
+                                  SelectionMode="Single"
+                                  IsItemClickEnabled="True">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="local:PowerPlan">
+                                    <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,8">
+                                        <RadioButton IsChecked="{x:Bind IsActive, Mode=OneWay}" IsHitTestVisible="False"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" FontSize="14"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
