@@ -10,12 +10,12 @@ The one thing anybody knows about Windows is that it is NOT power efficient, whi
 To toggle running-on-startup, go to task manager and enable/disable it in Startup Apps. When running on startup, the app will just open in tray silently to give you quick access but not annoy you with a big ol' window.
 
 ## Features
-* Quickly Change Modern Windows 11 Power Modes
-* Quickly Change Legacy Power Plans
-* Keep-On-Top Button
-* Nice WinUI3 UI
-* Tray Icon to change power plans even quicker
-* Only uses about 10mb of RAM when in tray
-* Runs on Startup in tray
+* Quickly Change Modern Windows 11 Power Modes.
+* Quickly Change Legacy Power Plans.
+* Keep-On-Top Button.
+* Nice WinUI3 UI.
+* Tray Icon to change power plans even quicker.
+* Uses <5MB of Memory in tray.
+* Runs on Startup in tray.
 
 This is one of my first ever projects. As such, thank you for using it.
