@@ -13,6 +13,6 @@ The one thing anybody knows about Windows is that it is NOT power efficient, whi
 * Nice WinUI3 UI
 * Tray Icon to change power plans even quicker
 * Only uses about 10mb of RAM when in tray
-### Known Inconveniences/Issues
-* Run on Startup doesn't really work.
-* No icon on the app itself
+* Runs on Startup
+### Known Annoyances
+* Opens as a window on startup
